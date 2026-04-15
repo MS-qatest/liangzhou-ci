@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凉州词 · 王之涣</title>
+<meta name="description" content="凉州词 — 王之涣 · 唐诗经典">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #2c1810;
+    --paper: #f5f0e8;
+    --accent: #8b4513;
+    --gold: #b8860b;
+    --mist: rgba(139, 69, 19, 0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif SC', serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(139,69,19,0.03) 0%, transparent 70%),
+      radial-gradient(ellipse at 80% 20%, rgba(184,134,11,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Mountain silhouette ── */
+  .mountains {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35vh;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.04;
+  }
+
+  .mountains svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── Container ── */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 8vh 2rem 12vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* ── Decorative seal ── */
+  .seal {
+    width: 56px;
+    height: 56px;
+    border: 2.5px solid var(--accent);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 3rem;
+    transform: rotate(-3deg);
+    opacity: 0;
+    animation: fadeDown 1s ease 0.2s forwards;
+    position: relative;
+  }
+
+  .seal::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    opacity: 0.4;
+  }
+
+  /* ── Title ── */
+  .title-group {
+    text-align: center;
+    margin-bottom: 4rem;
+    opacity: 0;
+    animation: fadeDown 1s ease 0.4s forwards;
+  }
+
+  .title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .author {
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    font-weight: 400;
+  }
+
+  .dynasty {
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-top: 0.3rem;
+    opacity: 0.7;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin-bottom: 4rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.6s forwards;
+  }
+
+  /* ── Poem body ── */
+  .poem {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .verse {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    line-height: 2.2;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .verse:nth-child(1) { animation-delay: 0.8s; }
+  .verse:nth-child(2) { animation-delay: 1.2s; }
+  .verse:nth-child(3) { animation-delay: 1.6s; }
+  .verse:nth-child(4) { animation-delay: 2.0s; }
+
+  .verse + .verse {
+    margin-top: 0.2em;
+  }
+
+  /* Pause between couplets */
+  .verse:nth-child(3) {
+    margin-top: 1.2em;
+  }
+
+  /* ── Bottom divider ── */
+  .divider-bottom {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 2.4s forwards;
+  }
+
+  /* ── Annotation ── */
+  .annotation {
+    max-width: 480px;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 2;
+    color: rgba(44, 24, 16, 0.55);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 2.6s forwards;
+  }
+
+  .annotation p + p {
+    margin-top: 0.8em;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 5rem;
+    font-size: 0.75rem;
+    color: rgba(44, 24, 16, 0.25);
+    letter-spacing: 0.1em;
+    opacity: 0;
+    animation: fadeIn 1s ease 3s forwards;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 480px) {
+    .container {
+      padding: 6vh 1.5rem 10vh;
+    }
+    .seal {
+      width: 44px;
+      height: 44px;
+      font-size: 18px;
+    }
+    .title-group { margin-bottom: 3rem; }
+    .divider { margin-bottom: 3rem; }
+  }
+
+  /* ── Selection color ── */
+  ::selection {
+    background: rgba(139, 69, 19, 0.15);
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<!-- Mountain silhouette -->
+<div class="mountains">
+  <svg viewBox="0 0 1440 400" preserveAspectRatio="none" fill="currentColor" color="#2c1810">
+    <path d="M0,400 L0,280 Q120,180 240,250 Q360,140 480,200 Q540,120 600,160 Q720,60 840,140 Q960,80 1080,150 Q1200,100 1320,180 Q1380,160 1440,200 L1440,400 Z"/>
+  </svg>
+</div>
+
+<div class="container">
+
+  <!-- Seal -->
+  <div class="seal">詩</div>
+
+  <!-- Title -->
+  <div class="title-group">
+    <h1 class="title">凉州词</h1>
+    <p class="author">王之涣</p>
+    <p class="dynasty">唐</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Poem -->
+  <div class="poem">
+    <p class="verse">黄河远上白云间</p>
+    <p class="verse">一片孤城万仞山</p>
+    <p class="verse">羌笛何须怨杨柳</p>
+    <p class="verse">春风不度玉门关</p>
+  </div>
+
+  <div class="divider-bottom"></div>
+
+  <!-- Annotation -->
+  <div class="annotation">
+    <p>远望黄河之水奔流天际，白云之间一座孤城倚万仞高山。</p>
+    <p>何必用羌笛吹奏哀怨的折杨柳曲，那温暖的春风本就吹不过玉门关。</p>
+  </div>
+
+  <div class="footer">唐诗三百首</div>
+
+</div>
+
+</body>
+</html>
